@@ -1,0 +1,5 @@
+Upstream: https://github.com/dav3794/multiplex-image-model, branch clinical,
+commit 3088eef0c8dd974d7b62e621e110a79c61f33196, directory celltyping/.
+
+Every file in this directory is byte-identical to the file of the same path under celltyping/ in that commit.
+Not copied: celltyping/.env.example (an environment file template).

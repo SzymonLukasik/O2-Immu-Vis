@@ -1,0 +1,9 @@
+Unmodified upstream ImmuVis code (https://github.com/dav3794/multiplex-image-model),
+commit 6d0e760fb7544bac761fa36875b44d5b48c387ac. Files are byte-identical to that commit.
+
+multiplex_model/: the full package multiplex_model/ of that commit
+configs/all_markers_tokenizer.yaml: configs/all_markers_tokenizer.yaml of that commit
+train_masked_model.py: train_masked_model.py of that commit (original of training/train.py)
+
+Importing o2immuvis puts this directory at the front of sys.path, so that
+`import multiplex_model` resolves here. It can be replaced by a checkout of the commit.

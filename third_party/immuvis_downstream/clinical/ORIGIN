@@ -1,0 +1,17 @@
+Upstream: https://github.com/dav3794/multiplex-image-model, branch clinical,
+commit 3088eef0c8dd974d7b62e621e110a79c61f33196, directory clinical/.
+
+Every file in this directory is a byte-identical copy of the file of the same path under clinical/ at
+that commit: the files that the clinical evaluation of this repository imports or reads, and the
+upstream entry points they come from (generate.py, core/registry.py, models/registry.yaml,
+evaluate/). The directory can be replaced by a checkout of clinical/ at that commit.
+
+Used by evaluation/clinical and evaluation/invariance/clinical (put on sys.path by
+evaluation/clinical/__init__.py):
+  core/config.py         load_generation_config, EvalConfig (schema of the evaluation configs)
+  core/utils.py          load_yaml
+  loaders/*              embedding loaders (formats "immuvis" and "virtues")
+  models/immuvis.py      get_all_patches (tiling of an image into 128 x 128 patches)
+  archive/all_panels_config_embeds.yaml   panel configuration of the clinical images
+
+Code of this repository derived from these files is listed in evaluation/clinical/ORIGIN.
