@@ -1,0 +1,41 @@
+# Shared matplotlib style for all thesis figures.
+# Loaded by figures/common/style.py (use_thesis_style).
+#
+# Document geometry (pracamgr.cls, A4, 11pt):
+#   \textwidth = 210mm - 55mm = 155mm = 6.10 in
+# Use figsize=(6.10, h) for full-width figures and (3.0, h) for half-width
+# (two side by side in subfigures), then \includegraphics[width=\textwidth]
+# so no rescaling happens and font sizes stay true.
+#
+# Body text is Latin Modern 11pt; figure text is set slightly smaller.
+
+figure.figsize      : 6.10, 3.77
+figure.dpi          : 150
+savefig.format      : pdf
+savefig.bbox        : tight
+savefig.pad_inches  : 0.02
+
+font.family         : serif
+font.serif          : Latin Modern Roman, CMU Serif, Computer Modern Roman, DejaVu Serif
+mathtext.fontset    : cm
+font.size           : 10
+axes.titlesize      : 10
+axes.labelsize      : 10
+xtick.labelsize     : 9
+ytick.labelsize     : 9
+legend.fontsize     : 9
+figure.titlesize    : 11
+
+axes.spines.top     : False
+axes.spines.right   : False
+axes.linewidth      : 0.6
+axes.grid           : False
+lines.linewidth     : 1.2
+lines.markersize    : 4
+xtick.major.width   : 0.6
+ytick.major.width   : 0.6
+legend.frameon      : False
+
+# Embed TrueType fonts (Type 42) so PDFs are editable and accepted everywhere.
+pdf.fonttype        : 42
+ps.fonttype         : 42
