@@ -15,3 +15,6 @@ evaluation/clinical/__init__.py):
   archive/all_panels_config_embeds.yaml   panel configuration of the clinical images
 
 Code of this repository derived from these files is listed in evaluation/clinical/ORIGIN.
+
+The repository above is no longer publicly available, and this code is not part of the public ImmuVis
+release (https://github.com/szczurek-lab/ImmuVis).

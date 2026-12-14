@@ -7,3 +7,13 @@ train_masked_model.py: train_masked_model.py of that commit (original of trainin
 
 Importing o2immuvis puts this directory at the front of sys.path, so that
 `import multiplex_model` resolves here. It can be replaced by a checkout of the commit.
+
+The repository above is no longer publicly available. The same code is publicly released, under the
+MIT licence, at https://github.com/szczurek-lab/ImmuVis, commit ac7aa4253d8f7f129dd9941ea018ba63ad7fa1ee.
+Compared with that release:
+  - 17 of the 19 files here are byte-identical to the file of the same path;
+  - configs/all_markers_tokenizer.yaml is byte-identical to configs/markers_tokenizer.yaml there;
+  - multiplex_model/modules/immuvis.py differs only by additions in the release: a from_pretrained
+    loader (which imports huggingface_hub), weights_only=False in torch.load, and an attribute
+    marker_tokenizer = None set in the constructor.
+The results in this repository were produced with the files here, not with the release.

@@ -38,6 +38,14 @@ commits named in the `ORIGIN` files:
 | `third_party/immuvis/` | `github.com/dav3794/multiplex-image-model` at `6d0e760fb7544bac761fa36875b44d5b48c387ac` (model package `multiplex_model/`) |
 | `third_party/immuvis_downstream/celltyping/`, `.../clinical/` | the same repository, branch `clinical` at `3088eef0c8dd974d7b62e621e110a79c61f33196` (evaluation code of the cell-typing and clinical tasks) |
 
+That repository is no longer publicly available. The model code is publicly released, under the MIT licence,
+at [`szczurek-lab/ImmuVis`](https://github.com/szczurek-lab/ImmuVis), commit
+`ac7aa4253d8f7f129dd9941ea018ba63ad7fa1ee`. Of the 19 files in `third_party/immuvis/`, 17 are byte-identical to the
+release at the same path, `configs/all_markers_tokenizer.yaml` is byte-identical to `configs/markers_tokenizer.yaml`
+there, and `multiplex_model/modules/immuvis.py` differs only by additions in the release (listed in
+`third_party/immuvis/ORIGIN`). The results were produced with the copies here. The cell-typing and clinical code
+is not part of the release.
+
 Files of this repository that derive from an upstream file say so in the `ORIGIN` file of their directory.
 `third_party/` can be replaced by checkouts of these commits: `import o2immuvis` puts
 `third_party/immuvis` on the import path, and the cell-typing and clinical entry points put their own upstream
