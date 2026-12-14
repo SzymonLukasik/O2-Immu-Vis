@@ -1,0 +1,31 @@
+# Evaluation and figures environment (Python 3.12.3), versions of the environment in which the thesis
+# evaluations ran. Install PyTorch for your CUDA version first; the thesis used torch 2.7.1 with CUDA 12.6.
+# Training and virtual staining use the "train" extras of pyproject.toml instead (pip install -e ".[train]").
+torch==2.7.1
+torchvision==0.22.1
+escnn @ git+https://github.com/QUVA-Lab/escnn.git@9ad44cc37d694d9c805c4fef4d16722a254b3bf2
+lie_learn==0.0.2
+pymanopt==2.2.1
+autograd==1.8.0
+py3nj==0.2.1
+numpy==1.26.4
+scipy==1.16.0
+pandas==2.3.0
+scikit-learn==1.4.2
+scikit-image==0.25.2
+joblib==1.5.1
+matplotlib==3.10.3
+pillow==11.3.0
+opencv-python==4.11.0.86
+tifffile==2025.6.11
+tqdm==4.67.1
+PyYAML==6.0.3
+ruamel.yaml==0.18.14
+omegaconf==2.3.1
+safetensors==0.5.3
+huggingface-hub==0.33.1
+pytest
+# Only for the one-off data preparation of the upstream cell-typing code (gold_standard/data.py, cords and
+# danenberg loaders); pinned as in the upstream project, not part of the evaluation environment of the thesis.
+rds2py==0.4.0
+python-dotenv>=1.2.2

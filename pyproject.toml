@@ -1,0 +1,43 @@
+# Draft (model and training component). Versions: the evaluation environment
+# (Python 3.12.3) for the packages it has; pydantic and comet_ml (training only) as in
+# the training environment. The requirements of the other components are merged later.
+# o2immuvis.configuration imports the upstream train_logging, so it needs the "train"
+# extras (comet_ml, matplotlib). Install editable (pip install -e .): o2immuvis finds
+# third_party/immuvis relative to its own location in the repository.
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "o2immuvis"
+version = "0.1.0"
+description = "O2-ImmuVis: an O(2)-equivariant ImmuVis masked autoencoder for imaging mass cytometry"
+requires-python = ">=3.12"
+dependencies = [
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "numpy==1.26.4",
+    # escnn 1.0.13 is not on PyPI; the models were trained and evaluated with this commit
+    "escnn @ git+https://github.com/QUVA-Lab/escnn.git@9ad44cc37d694d9c805c4fef4d16722a254b3bf2",
+    "tifffile==2025.6.11",
+    "opencv-python==4.11.0.86",
+    "scikit-image==0.25.2",
+    "ruamel.yaml==0.18.14",
+    "pydantic==2.13.4",
+]
+
+[project.optional-dependencies]
+train = [
+    "comet_ml==3.58.5",
+    "matplotlib==3.10.3",
+    "pillow==11.3.0",
+    "tqdm==4.67.1",
+]
+test = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["o2immuvis*"]
