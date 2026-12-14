@@ -1,0 +1,5 @@
+train.py: derived from dav3794/multiplex-image-model@6d0e760fb7544bac761fa36875b44d5b48c387ac:train_masked_model.py
+train_logging.py: derived from dav3794/multiplex-image-model@6d0e760fb7544bac761fa36875b44d5b48c387ac:multiplex_model/utils/train_logging.py
+configs/markers_tokenizer.yaml: copy of dav3794/multiplex-image-model@6d0e760fb7544bac761fa36875b44d5b48c387ac:configs/all_markers_tokenizer.yaml (unmodified)
+configs/marker_ds_stats.csv: copy of dav3794/multiplex-image-model@6d0e760fb7544bac761fa36875b44d5b48c387ac:configs/marker_ds_stats.csv (unmodified; loaded through marker_stats of panels_zs_hn.yaml)
+configs/panels_zs_hn.yaml: derived from dav3794/multiplex-image-model@6d0e760fb7544bac761fa36875b44d5b48c387ac:configs/all_panels_config.yaml (dataset hn removed, data paths as variables)

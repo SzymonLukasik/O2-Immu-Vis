@@ -1,0 +1,94 @@
+# Ablation: O2-ImmuVis-256 without the transition non-linearities (no non-linearity after
+# the downsampling / stage-entry convolutions, pool_use_act: false, and after the encoder
+# hyperkernel, use_hyperkernel_act: false). Everything else as o2immuvis_256.yaml.
+# Trained on 2 GPUs with batch 4 per GPU (effective batch 8).
+# Run from the repository root. THESIS_DATA (in panels_zs_hn.yaml) and THESIS_CHECKPOINTS
+# must be set; checkpoints are written as checkpoint-<run_name>-epoch_<e>.pth.
+# Comet logging is online only if COMET_API_KEY is set in the environment.
+
+model_type: fully_equivariant_v3
+
+encoder:
+    ma_layers_blocks: [1]
+    ma_embedding_dims: [16]
+    pm_layers_blocks: [4, 4, 4]
+    pm_embedding_dims: [64, 128, 256]
+    maximum_frequency: 2
+    include_stem: true
+    latent_nonlinearity: "none"
+    use_gating: true
+    use_layerscale: true
+    layerscale_init: 1.0e-6
+    gate_bias_init: 1.0
+    pool_use_act: false
+    use_hyperkernel_act: false
+    use_norm: true
+    antialiased_downsample: false
+    antialiased_stem: false
+    internal_image_size: 64
+    hyperkernel_config:
+      embedding_dim: 64
+      kernel_size: 1
+      padding: 0
+      stride: 1
+      use_bias: true
+      intertwiner_basis: full
+
+decoder:
+  decoded_field_dim: 128
+  num_outputs: 2
+  in_block_norm: true
+  max_freq_schedule: [2, 2, 1]
+  field_dim_schedule: [128, 96, 64]
+  upsample_type: transposed_conv
+  upsample_kernel_size: 4
+  upsample_padding: 1
+  upsample_output_padding: 0
+  norm_act_function: n_softplus
+  post_refine_norm: true
+  mean_head_bias_init: 0
+  hyperkernel_config:
+    kernel_size: 1
+    padding: 0
+    stride: 1
+    use_bias: true
+    intertwiner_basis: full
+
+panel_config: training/configs/panels_zs_hn.yaml
+tokenizer_config: training/configs/markers_tokenizer.yaml
+input_image_size: [128, 128]
+num_workers: 6
+batch_size: 4
+
+data_config:
+  preprocessing_func: null
+  scaling_func: percentile
+  denoising_func: butterworth
+  normalization_func: null
+  operation_order: [transform, preprocessing, denoising, scaling]
+  file_extension: npy
+  preprocessing_kwargs: {}
+  denoising_kwargs: {}
+  scaling_kwargs: {}
+  normalization_kwargs: {}
+
+device: cuda
+lr: 5e-4
+final_lr: 1e-5
+weight_decay: 0.0001
+gradient_accumulation_steps: 1
+epochs: 200
+frac_warmup_steps: 0.1
+min_channels_frac: 0.75
+spatial_masking_ratio: 0.6
+fully_masked_channels_max_frac: 0.5
+mask_patch_size: 8
+from_checkpoint: last
+checkpoints_dir: ${THESIS_CHECKPOINTS}
+save_checkpoint_freq: 10
+beta: 0.5
+
+run_name: equiv-v3-int64-zs-hn-f256-noact
+tags: [equivariant, o2immuvis_256_no_transition_act, internal64, zeroshot-hn, 200ep]
+comet_project: multiplex-equivariant
+comet_workspace: null
