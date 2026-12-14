@@ -1,0 +1,26 @@
+# ImmuVis-1536, epoch 199 (tab:clinical, tab:clinical-width).
+# Run once per split seed (42, 7, 123) from the repository root:
+#   python -m evaluation.clinical.probe --config evaluation/clinical/configs/probe/immuvis_1536.yaml --seed <seed> \
+#       --variants scaled scaled_pca256 scaled_pca128
+output_dir: ${THESIS_RESULTS}/clinical/probe/immuvis_1536
+clinical_data:
+  path: ${THESIS_DATA}/evaluation/predict_clinical/configs/immuvis/train_meta_table.csv
+datasets:
+  danenberg:
+    features: [DeathBreast, ERBB2_pos, ERStatus, Grade, PAM50]
+  cords:
+    features: [DX.name, Grade, Relapse]
+preprocessing:
+  rare_class_threshold: 0.05
+  feature_prefix: "f_"
+cross_validation:
+  n_folds: 10
+  seed: 42
+models:
+  - name: vanilla-1536-pxshuf-e199
+    format: immuvis
+    path: ${THESIS_RESULTS}/clinical/embeddings/immuvis_1536
+    panels: [danenberg, cords]
+    img_path_col: img_path
+    batch_agg: mean
+    patch_agg: mean

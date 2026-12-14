@@ -1,0 +1,9 @@
+# VirTues cell embeddings for the cohort danenberg: the processed cohort directory of the cell-typing configs
+# (evaluation/celltyping/configs/danenberg.yaml) with the ESM-2 marker embeddings that VirTues takes as marker tokens.
+# virtues_config_path: the upstream VirTues architecture config; relative paths are taken from the repository root.
+
+base_path: ${THESIS_RESULTS}/virtues/danenberg
+dataset_name: danenberg
+processed_dir: ${THESIS_DATA}/celltyping/danenberg/dataset
+virtues_embeddings_dir: ${THESIS_DATA}/celltyping/danenberg/dataset/marker_embeddings
+virtues_config_path: third_party/immuvis_downstream/celltyping/core/models/virtues_config.yaml

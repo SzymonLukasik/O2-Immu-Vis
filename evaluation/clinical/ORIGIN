@@ -1,0 +1,3 @@
+generate.py: derived from github.com/dav3794/multiplex-image-model@3088eef0c8dd974d7b62e621e110a79c61f33196:clinical/generate.py
+embed.py: derived from github.com/dav3794/multiplex-image-model@3088eef0c8dd974d7b62e621e110a79c61f33196:clinical/models/immuvis.py (_embed_images)
+probe.py: derived from github.com/dav3794/multiplex-image-model@3088eef0c8dd974d7b62e621e110a79c61f33196:clinical/evaluate/crossval.py (run_cv)

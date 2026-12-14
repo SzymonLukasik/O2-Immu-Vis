@@ -1,0 +1,33 @@
+# Rows of tab:clinical and tab:clinical-width: the per-fold results of probe.py, one file per split seed.
+# python -m evaluation.clinical.table --config evaluation/clinical/configs/table.yaml
+seeds: [42, 7, 123]
+rows:
+  - label: O2-ImmuVis-256
+    results: ${THESIS_RESULTS}/clinical/probe/o2immuvis_256/s{seed}/clinical_cv_results.csv
+    model: equiv-v3-f256-e199
+  - label: ImmuVis-768
+    results: ${THESIS_RESULTS}/clinical/probe/immuvis_768/s{seed}/clinical_cv_results.csv
+    model: vanilla-768-pxshuf-e199
+  - label: ImmuVis-768 + TTA
+    results: ${THESIS_RESULTS}/clinical/probe/immuvis_768_tta/s{seed}/clinical_cv_results.csv
+    model: vanilla-768-pxshuf-e199-tta
+  - label: O2-ImmuVis-512
+    results: ${THESIS_RESULTS}/clinical/probe/o2immuvis_512/s{seed}/clinical_cv_results.csv
+    model: equiv-v3-int64-e199
+  - label: ImmuVis-1536
+    results: ${THESIS_RESULTS}/clinical/probe/immuvis_1536/s{seed}/clinical_cv_results.csv
+    model: vanilla-1536-pxshuf-e199
+  - label: ImmuVis-1536 + TTA
+    results: ${THESIS_RESULTS}/clinical/probe/immuvis_1536_tta/s{seed}/clinical_cv_results.csv
+    model: vanilla-1536-pxshuf-e199-tta8
+  - label: VirTues
+    results: ${THESIS_RESULTS}/clinical/probe/virtues/s{seed}/clinical_cv_results.csv
+    model: virtues-ournorm-identity
+  - label: VirTues + TTA
+    results: ${THESIS_RESULTS}/clinical/probe/virtues/s{seed}/clinical_cv_results.csv
+    model: virtues-ournorm-tta8
+differences:
+  - [O2-ImmuVis-256, ImmuVis-768]
+  - [O2-ImmuVis-256, ImmuVis-768 + TTA]
+  - [O2-ImmuVis-512, ImmuVis-1536]
+  - [O2-ImmuVis-512, ImmuVis-1536 + TTA]

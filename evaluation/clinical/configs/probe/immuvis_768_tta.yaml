@@ -1,0 +1,26 @@
+# ImmuVis-768 + TTA, epoch 199: mean of the eight fixed-frame views (evaluation/clinical/tta_average.py).
+# Run once per split seed (42, 7, 123) from the repository root:
+#   python -m evaluation.clinical.probe --config evaluation/clinical/configs/probe/immuvis_768_tta.yaml --seed <seed> \
+#       --variants scaled scaled_pca256 scaled_pca128
+output_dir: ${THESIS_RESULTS}/clinical/probe/immuvis_768_tta
+clinical_data:
+  path: ${THESIS_DATA}/evaluation/predict_clinical/configs/immuvis/train_meta_table.csv
+datasets:
+  danenberg:
+    features: [DeathBreast, ERBB2_pos, ERStatus, Grade, PAM50]
+  cords:
+    features: [DX.name, Grade, Relapse]
+preprocessing:
+  rare_class_threshold: 0.05
+  feature_prefix: "f_"
+cross_validation:
+  n_folds: 10
+  seed: 42
+models:
+  - name: vanilla-768-pxshuf-e199-tta
+    format: immuvis
+    path: ${THESIS_RESULTS}/clinical/embeddings/immuvis_768_tta
+    panels: [danenberg, cords]
+    img_path_col: img_path
+    batch_agg: mean
+    patch_agg: mean

@@ -1,0 +1,10 @@
+# VirTues retrained on the training data of ImmuVis with the normalisation of the ImmuVis paper (arcsinh(x / 5),
+# Butterworth low-pass 0.2, clip at the cohort's clip limit): registry entry virtuesours_arcsinh of the upstream
+# cell-typing code. repo_path: a checkout of the VirTues code of its authors (not part of this repository).
+# panel_conf_path: only its clip_limits are read (nsclc2-panel1 3.1, cords 4.0, danenberg 2.9).
+models:
+  virtuesours_arcsinh:
+    setup_func: core.models.virtuesours_arcsinh.setup_virtuesours_arcsinh
+    repo_path: ${VIRTUES_REPO}
+    panel_conf_path: training/configs/panels_zs_hn.yaml
+    ckpt_path: ${THESIS_CHECKPOINTS}/virtues_new_our_norm.safetensors

@@ -1,0 +1,53 @@
+# Panel config of the held-out cohort SCCHN1 (dataset key "hn") for zero-shot leave-one-marker-out
+# evaluation. Only the hn entries are used by the data pipeline (clip limit 3.4 for the percentile scaling and
+# the 40-marker list). The data are the arcsinh-transformed patches of the ImmuVis split; ${THESIS_DATA} is
+# expanded by run_validation.py. No marker_stats entry: normalization_func is null in every training config.
+paths:
+  train: ${THESIS_DATA}/immuvis_split_patches_onlyarcsinh/train
+  test: ${THESIS_DATA}/immuvis_split_patches_onlyarcsinh/test
+datasets:
+- hn
+clip_limits:
+  hn: 3.4
+markers:
+  hn:
+  - B2M
+  - Carbonic Anhydrase
+  - CD11c
+  - CD14
+  - CD15
+  - CD16
+  - CD163
+  - CD20
+  - CD206
+  - CD27
+  - CD3
+  - CD303
+  - CD33
+  - CD38
+  - CD4
+  - CD40
+  - CD45RA
+  - CD45RO
+  - CD68
+  - CD7
+  - CD8a
+  - cl.PARP
+  - DNA1
+  - DNA2
+  - Ecad
+  - FOXP3
+  - GrzB
+  - Histone H3
+  - HLADR
+  - ICOS
+  - Ido1
+  - Ki67
+  - LAG3
+  - MPO
+  - PD1
+  - PDGFRb
+  - PDL1
+  - SMA
+  - TCF7
+  - VISTA

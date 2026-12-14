@@ -1,0 +1,26 @@
+# ImmuVis-1536, epoch 199, 8-view D4 TTA: per patch the mean over the eight views of the pooled latent,
+# saved as (C, 1, 1); the pooled identity view goes to <output_dir>_identity.
+# Run from the repository root: python -m evaluation.clinical.generate --config evaluation/clinical/configs/generate/immuvis_1536_tta.yaml
+output_dir: ${THESIS_RESULTS}/clinical/embeddings/immuvis_1536_tta
+panel_config: third_party/immuvis_downstream/clinical/archive/all_panels_config_embeds.yaml
+data_root: ${THESIS_DATA}/immuvis_split
+tokenizer_config: third_party/immuvis/configs/all_markers_tokenizer.yaml
+datasets: [cords, danenberg]
+splits: [train, test]
+patch_size: 128
+batch_size: 1
+num_workers: 8
+save_every: 200
+# Raw tiff -> arcsinh -> Butterworth -> clipping at the per-dataset clip limits of the panel config.
+data_overrides:
+  file_extension: tiff
+  preprocessing_func: arcsinh
+  scaling_func: percentile
+  denoising_func: butterworth
+  normalization_func: null
+generation:
+  - family: patch_embeddings
+    name: vanilla-1536-pxshuf-e199-tta8
+    checkpoint_path: ${THESIS_CHECKPOINTS}/checkpoint-vanilla-1536-pxshuf-zs-hn-epoch_199.pth
+    strict_loading: true
+    tta: true

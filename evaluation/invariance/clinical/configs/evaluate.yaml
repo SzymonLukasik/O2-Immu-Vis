@@ -1,0 +1,51 @@
+# Per-view embeddings of the models of the clinical column of tab:invariance. "name" is the model name in the
+# file names of the immuvis format; "path" holds one directory T_<view> per view.
+#   python -m evaluation.invariance.clinical.evaluate --config evaluation/invariance/clinical/configs/evaluate.yaml \
+#       --models <name> --out ${THESIS_RESULTS}/clinical/rotation/eval [--views identity rot90]
+#   python -m evaluation.invariance.clinical.summary --eval-dir ${THESIS_RESULTS}/clinical/rotation/eval --models <name>
+# O2-ImmuVis-256 has the views identity and rot90 only (--views identity rot90).
+output_dir: ${THESIS_RESULTS}/clinical/rotation/eval
+clinical_data:
+  path: ${THESIS_DATA}/evaluation/predict_clinical/configs/immuvis/train_meta_table.csv
+datasets:
+  danenberg:
+    features: [DeathBreast, ERBB2_pos, ERStatus, Grade, PAM50]
+  cords:
+    features: [DX.name, Grade, Relapse]
+preprocessing:
+  rare_class_threshold: 0.05
+  feature_prefix: "f_"
+models:
+  - name: rot-equiv-f256-e199             # O2-ImmuVis-256 (views.py, views_o2immuvis_256.yaml)
+    format: immuvis
+    path: ${THESIS_RESULTS}/clinical/rotation/o2immuvis_256
+    panels: [danenberg, cords]
+    img_path_col: img_path
+    batch_agg: mean
+    patch_agg: mean
+  - name: rot-vanilla768-e199             # ImmuVis-768 (views.py, views_immuvis_768.yaml)
+    format: immuvis
+    path: ${THESIS_RESULTS}/clinical/rotation/immuvis_768
+    panels: [danenberg, cords]
+    img_path_col: img_path
+    batch_agg: mean
+    patch_agg: mean
+  - name: rot-vanilla768-e199-tta8        # ImmuVis-768 + TTA (tta_views.py from the views of ImmuVis-768)
+    format: immuvis
+    path: ${THESIS_RESULTS}/clinical/rotation/immuvis_768_tta
+    panels: [danenberg, cords]
+    img_path_col: img_path
+    batch_agg: mean
+    patch_agg: mean
+  - name: ImmuVis-603-beta-768-ma1        # published ImmuVis Conv (views.py, views_immuvis_conv_published.yaml)
+    format: immuvis
+    path: ${THESIS_RESULTS}/clinical/rotation/immuvis_conv_published
+    panels: [danenberg, cords]
+    img_path_col: img_path
+    batch_agg: mean
+    patch_agg: mean
+  - name: virtues-aug-our-norm            # VirTues (split_views.py from the authors' 8-view embeddings)
+    format: virtues
+    path: ${THESIS_RESULTS}/clinical/rotation/virtues
+    panels: [danenberg, cords]
+    img_path_col: image_paths

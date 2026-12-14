@@ -1,0 +1,25 @@
+# ImmuVis-768, epoch 199: pooled patch embeddings in the eight D4 views, fixed frame. Input of the clinical
+# rotation count and of the TTA row (evaluation/clinical/tta_average.py, tta_views.py).
+# Run from the repository root:
+#   python -m evaluation.clinical.generate --config evaluation/invariance/clinical/configs/views_immuvis_768.yaml
+output_dir: ${THESIS_RESULTS}/clinical/rotation/immuvis_768
+panel_config: third_party/immuvis_downstream/clinical/archive/all_panels_config_embeds.yaml
+data_root: ${THESIS_DATA}/immuvis_split
+tokenizer_config: third_party/immuvis/configs/all_markers_tokenizer.yaml
+datasets: [cords, danenberg]
+splits: [train, test]
+patch_size: 128
+batch_size: 1
+num_workers: 8
+save_every: 200
+data_overrides:
+  file_extension: tiff
+  preprocessing_func: arcsinh
+  scaling_func: percentile
+  denoising_func: butterworth
+  normalization_func: null
+generation:
+  - family: rotation_views
+    name: rot-vanilla768-e199
+    checkpoint_path: ${THESIS_CHECKPOINTS}/checkpoint-vanilla-wide-zs-hn-epoch_199.pth
+    strict_loading: true

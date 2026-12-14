@@ -1,0 +1,28 @@
+# Published ImmuVis Conv (the paper's checkpoint ImmuVis-603): pooled patch embeddings in the eight D4 views,
+# fixed frame. The model is built from a checkout of the paper's model code (IMMUVIS_PUBLISHED_CODE) and its
+# config; the input goes through the data pipeline of this repository, as for the in-house models.
+# Run from the repository root:
+#   python -m evaluation.clinical.generate --config evaluation/invariance/clinical/configs/views_immuvis_conv_published.yaml
+output_dir: ${THESIS_RESULTS}/clinical/rotation/immuvis_conv_published
+panel_config: third_party/immuvis_downstream/clinical/archive/all_panels_config_embeds.yaml
+data_root: ${THESIS_DATA}/immuvis_split
+tokenizer_config: third_party/immuvis/configs/all_markers_tokenizer.yaml
+datasets: [cords, danenberg]
+splits: [train, test]
+patch_size: 128
+batch_size: 1
+num_workers: 8
+save_every: 200
+data_overrides:
+  file_extension: tiff
+  preprocessing_func: arcsinh
+  scaling_func: percentile
+  denoising_func: butterworth
+  normalization_func: null
+generation:
+  - family: rotation_views
+    name: ImmuVis-603-beta-768-ma1
+    model_source: published
+    model_repo: ${IMMUVIS_PUBLISHED_CODE}
+    model_conf: ${THESIS_CHECKPOINTS}/config.ImmuVis-603-beta-768-ma1.yaml
+    checkpoint_path: ${THESIS_CHECKPOINTS}/ImmuVis-603-beta-768-ma1.pth

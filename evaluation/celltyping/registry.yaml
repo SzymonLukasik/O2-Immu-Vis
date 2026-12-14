@@ -1,0 +1,34 @@
+# The four models of the thesis at their final epoch (199). The architecture comes from the checkpoint's
+# model_config; the panel config supplies the cohort's markers and clip limit, the tokenizer the marker token ids.
+# Relative paths are taken from the repository root.
+#
+# key              thesis name       pooling            checkpoint (file name as in the thesis sources)
+# o2immuvis_256    O2-ImmuVis-256    irrep_invariant    checkpoint-equiv-v3-int64-zs-hn-f256-epoch_199.pth
+# o2immuvis_512    O2-ImmuVis-512    irrep_invariant    checkpoint-equiv-v3-int64-zs-hn-epoch_199.pth
+# immuvis_768      ImmuVis-768       spatial_mean       checkpoint-vanilla-wide-zs-hn-epoch_199.pth
+# immuvis_1536     ImmuVis-1536      spatial_mean       checkpoint-vanilla-1536-pxshuf-zs-hn-epoch_199.pth
+#
+# The stored results of the thesis were written under the earlier keys equiv_v3_f256_e199, equiv_v3_int64_e199,
+# vanilla_wide_e199 and vanilla_1536_pxshuf_e199 (in the same order), e.g. the embedding directory
+# equiv_v3_f256_e199_patch_pool_irrep_invariant_fmt_downpad64 is o2immuvis_256_patch_pool_irrep_invariant_fmt_downpad64.
+
+models:
+  o2immuvis_256:
+    checkpoint_path: ${THESIS_CHECKPOINTS}/checkpoint-equiv-v3-int64-zs-hn-f256-epoch_199.pth
+    panel_conf_path: training/configs/panels_zs_hn.yaml
+    tokenizer_path: training/configs/markers_tokenizer.yaml
+
+  o2immuvis_512:
+    checkpoint_path: ${THESIS_CHECKPOINTS}/checkpoint-equiv-v3-int64-zs-hn-epoch_199.pth
+    panel_conf_path: training/configs/panels_zs_hn.yaml
+    tokenizer_path: training/configs/markers_tokenizer.yaml
+
+  immuvis_768:
+    checkpoint_path: ${THESIS_CHECKPOINTS}/checkpoint-vanilla-wide-zs-hn-epoch_199.pth
+    panel_conf_path: training/configs/panels_zs_hn.yaml
+    tokenizer_path: training/configs/markers_tokenizer.yaml
+
+  immuvis_1536:
+    checkpoint_path: ${THESIS_CHECKPOINTS}/checkpoint-vanilla-1536-pxshuf-zs-hn-epoch_199.pth
+    panel_conf_path: training/configs/panels_zs_hn.yaml
+    tokenizer_path: training/configs/markers_tokenizer.yaml

@@ -1,0 +1,10 @@
+# Cell-typing cohort: IMMUcan Phenotyping (NSCLC2, panel 1).
+# processed_dir: output of the upstream data preparation (third_party/immuvis_downstream/celltyping/gold_standard/data.py),
+#   read only. It holds the crops, the annotations and celltypes_map.json.
+# base_path: where embeddings/ and crossval/ are written. A celltypes_map.json placed here takes precedence over
+#   the one in processed_dir.
+# dataset_name: the cohort's key in the panel config (markers, clip limit).
+
+base_path: ${THESIS_RESULTS}/celltyping/nsclc2
+dataset_name: nsclc2-panel1
+processed_dir: ${THESIS_DATA}/celltyping/nsclc2/dataset
